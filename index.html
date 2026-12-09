@@ -1,228 +1,111 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Festival League | Cheltenham 2027</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10271f"><title>The Festival League | Cheltenham 2027</title>
 <style>
-:root {
-  --green:#102b21;
-  --green2:#1c4031;
-  --gold:#d8b66b;
-  --cream:#f5f2e9;
-  --white:#fff;
-  --red:#a94442;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);font-family:Arial,sans-serif;color:#17251e}
-header{background:var(--green);color:white;padding:25px 18px;text-align:center;border-bottom:4px solid var(--gold)}
-header h1{color:var(--gold);letter-spacing:2px;margin:0;font-size:27px}
-header p{margin:8px 0 0;font-size:12px;letter-spacing:3px}
-.demo{display:inline-block;background:#f4dfaa;color:#473716;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:bold;margin-top:12px}
-main{max-width:850px;margin:25px auto;padding:0 14px}
-.intro{background:white;padding:20px;border-radius:10px;margin-bottom:18px}
-.intro h2{margin:0 0 8px;color:var(--green)}
-.stats{display:flex;gap:10px;margin-top:16px}
-.stat{flex:1;background:var(--green2);color:white;padding:13px;border-radius:8px;text-align:center}
-.stat strong{display:block;color:var(--gold);font-size:24px}
-.stat span{font-size:11px}
-.race{background:white;border-radius:10px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 6px #0000000c}
-.racehead{background:var(--green2);color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.racehead strong{color:var(--gold);font-size:19px}
-.racebody{padding:16px}
-.racename{font-weight:bold;margin-bottom:12px}
-label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}
-select{width:100%;padding:13px;border:1px solid #c9cec8;border-radius:6px;background:white;font-size:15px;color:#17251e}
-select:focus{outline:2px solid var(--gold)}
-.hint{font-size:11px;color:#657168;margin-top:8px}
-.napbox{background:var(--green);color:white;padding:20px;border-radius:10px;margin:20px 0}
-.napbox h3{color:var(--gold);margin:0 0 8px}
-.napbox p{font-size:13px;color:#e1e8e2}
-button{width:100%;padding:16px;border:0;border-radius:7px;background:var(--gold);color:var(--green);font-weight:bold;font-size:16px;cursor:pointer}
-button:hover{filter:brightness(.95)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.message{display:none;padding:15px;border-radius:8px;margin:15px 0;line-height:1.5}
-.error{background:#f9e5e3;color:#762b29}
-.success{background:#e2f1e4;color:#20542c}
-footer{text-align:center;padding:25px;color:#68756c;font-size:11px}
-@media(max-width:500px){header h1{font-size:22px}.stats{gap:6px}.stat{padding:10px 4px}.stat strong{font-size:21px}}
-</style>
-</head>
+:root{--g:#10271f;--g2:#1d3b30;--gold:#d9b85f;--cream:#f5f3ec;--ink:#17231e;--muted:#718078;--line:#e2e7e1;--white:#fff;--red:#a23c36;--green:#28643c}
+*{box-sizing:border-box}body{margin:0;background:#f1f3ef;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:auto;padding:0 20px}.top{background:var(--g);color:white;border-bottom:1px solid #ffffff18;position:sticky;top:0;z-index:10}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none}.crest{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px}.brand strong{display:block;letter-spacing:.11em;font-size:14px}.brand small{display:block;color:#b9c8bf;letter-spacing:.15em;font-size:9px}.navlinks{display:flex;gap:4px;flex-wrap:wrap}.navlinks button{border:0;background:transparent;color:#d9e2dc;padding:9px 11px;border-radius:8px}.navlinks button.active,.navlinks button:hover{background:#ffffff16;color:var(--gold)}.hero{background:linear-gradient(105deg,#10271f,#18372b 58%,#294a3b);color:white}.hero-inner{padding:58px 0 52px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.03;letter-spacing:-.04em;margin:13px 0 16px;max-width:650px}.hero p{color:#d0dbd4;max-width:570px;font-size:17px}.actions{display:flex;gap:11px;margin-top:24px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:11px 17px;font-weight:750}.btn.gold{background:var(--gold);color:#1b281f}.btn.ghost{background:transparent;color:white;border:1px solid #ffffff55}.btn.dark{background:var(--g);color:white}.btn.light{background:#eef1ec;color:var(--g)}.btn.danger{background:#f8e8e6;color:#8c342f}.btn:disabled{opacity:.45;cursor:not-allowed}.hero-art{min-height:250px;border:1px solid #ffffff28;border-radius:18px;background:radial-gradient(ellipse at 50% 80%,#476c4c,#1b3b2e 48%,#142c23 78%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.hero-art:before{content:"";position:absolute;width:320px;height:320px;border:1px solid #d9b85f55;border-radius:50%;box-shadow:0 0 0 25px #d9b85f0b,0 0 0 55px #d9b85f09}.horse{font-size:115px;z-index:1;filter:drop-shadow(0 18px 12px #0006)}.art-caption{position:absolute;bottom:16px;left:20px;color:#d9c27d;font-size:10px;letter-spacing:.2em}.main{padding:32px 0 65px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat,.panel,.race-card{background:white;border:1px solid var(--line);border-radius:12px}.stat{padding:16px}.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.stat strong{display:block;font-size:25px;margin-top:4px}.section{margin-top:27px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:14px}.section-head h2{font-size:23px;margin:0;letter-spacing:-.03em}.section-head p{margin:4px 0 0;color:var(--muted)}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{padding:20px}.panel h3{margin:0 0 12px}.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.step{display:flex;gap:10px}.num{width:27px;height:27px;border-radius:50%;background:#f4eedb;color:#7e6320;display:grid;place-items:center;font-weight:800;flex:none}.step small{display:block;color:var(--muted)}.notice{background:#fff8e8;border:1px solid #eee0b9;border-radius:9px;padding:12px;color:#6d5926;font-size:13px}.tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:30px;padding:5px 8px;background:#eef2ed;color:#52645a;white-space:nowrap}.tag.gold{background:#f7f0dc;color:#84691f}.tag.red{background:#fae9e7;color:#913b35}.page{display:none}.page.active{display:block}.race-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.race-card{padding:16px}.race-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.race-top strong{font-size:17px}.race-name{font-weight:750;margin:2px 0 10px}.field{display:grid;gap:6px;margin:10px 0}.field label,.admin-card label{font-size:12px;color:#58675e;font-weight:700}.field select,.field input,.admin-card input,.admin-card select{width:100%;padding:10px;border:1px solid #dce2dc;border-radius:8px;background:white;color:var(--ink)}.field select:focus,input:focus{outline:2px solid #d9b85f}.race-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}.favmark{color:#916d12;font-weight:800}.nap-panel{margin-top:16px;background:var(--g);color:white;border-radius:12px;padding:18px}.nap-panel h3{margin:0;color:var(--gold)}.nap-panel p{margin:5px 0 12px;color:#d0dbd4;font-size:13px}.nap-panel select{width:100%;padding:11px;border-radius:8px;border:1px solid #ffffff44}.selection-footer{position:sticky;bottom:9px;background:#10271fee;color:white;padding:12px 15px;border-radius:11px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;box-shadow:0 8px 25px #10271f33;backdrop-filter:blur(8px)}.selection-footer small{color:#c4d0c8}.muted{color:var(--muted)}.table-head,.leader-row{display:grid;grid-template-columns:45px 1fr 90px;gap:10px;align-items:center}.table-head{color:var(--muted);font-size:10px;text-transform:uppercase;padding-bottom:8px}.leader-row{padding:12px 0;border-top:1px solid var(--line)}.rank{width:30px;height:30px;border-radius:50%;background:#f3f1e9;display:grid;place-items:center;font-weight:800}.rank.first{background:#f4e7b9;color:#785e16}.points{text-align:right;font-size:17px;font-weight:850}.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.admin-card{border:1px solid var(--line);border-radius:9px;padding:13px}.admin-card label{display:block;margin-bottom:6px}.admin-card strong{font-size:19px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.toolbar button{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 12px}.toolbar button.active{background:var(--g);color:white}.data-table{width:100%;border-collapse:collapse;font-size:13px}.data-table th,.data-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.data-table th{color:var(--muted);font-size:10px;text-transform:uppercase}.smallbtn{border:0;border-radius:6px;padding:6px 9px;background:#eef1ec;color:var(--g);font-weight:700;font-size:11px}.smallbtn.warn{background:#fae9e7;color:#913b35}.rulelist li{margin:7px 0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.toast{position:fixed;right:18px;bottom:18px;background:#172d23;color:white;padding:13px 16px;border-radius:9px;box-shadow:0 8px 25px #0003;display:none;z-index:30;max-width:90vw}.toast.show{display:block}.modal-back{position:fixed;inset:0;background:#07140fc9;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal{background:white;border-radius:13px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:21px}.modal h2{margin-top:0}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.footer{background:var(--g);color:#c4d0c8;padding:25px 0;font-size:12px}.footer .shell{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.hidden{display:none!important}
+@media(max-width:760px){.nav{padding:12px 0;align-items:flex-start;flex-direction:column}.navlinks{width:100%;overflow:auto;flex-wrap:nowrap}.navlinks button{white-space:nowrap}.hero-inner{grid-template-columns:1fr;padding:40px 0}.hero-art{min-height:180px}.horse{font-size:82px}.stats{grid-template-columns:repeat(2,1fr)}.grid2,.two-col{grid-template-columns:1fr}.race-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.selection-footer{align-items:flex-start;flex-direction:column}.admin-grid{grid-template-columns:1fr}.data-table{font-size:11px}.data-table th,.data-table td{padding:8px 5px}}
+</style></head>
 <body>
-<header>
-  <h1>THE FESTIVAL LEAGUE</h1>
-  <p>PICK. COMPETE. CONQUER.</p>
-  <span class="demo">DEMO DATA – NOT LIVE RACING ODDS</span>
-</header>
+<header class="top"><div class="shell nav">
+<a class="brand" href="#" data-go="home"><span class="crest">♞</span><span><strong>THE FESTIVAL LEAGUE</strong><small>PICK · COMPETE · CONQUER</small></span></a>
+<nav class="navlinks"><button class="active" data-page="home">Home</button><button data-page="picks">Make selections</button><button data-page="myentry">My entry</button><button data-page="leaderboard">Leaderboard</button><button data-page="rules">Rules</button><button data-page="admin">Admin demo</button></nav>
+</div></header>
+<section class="hero" id="hero"><div class="shell hero-inner"><div><div class="eyebrow">Cheltenham Festival · 2027 preview</div><h1>Four days. Your horses. One festival champion.</h1><p>Pick one runner in each race, nominate your NAP and climb the leaderboard. A fantasy-style competition built around the Cheltenham Festival.</p><div class="actions"><button class="btn gold" data-go="picks">Make today's selections →</button><button class="btn ghost" data-go="rules">How to play</button></div><p style="font-size:12px;color:#e5d49e">DEMO ONLY · Fictional runners, odds, players and results. No real entries or payments.</p></div><div class="hero-art"><div class="horse">♞</div><div class="art-caption">Cheltenham · The Festival</div></div></div></section>
+<main class="shell main">
+<section class="page active" id="page-home">
+<div class="stats"><div class="stat"><small>Entry fee in proposed rules</small><strong>£20</strong></div><div class="stat"><small>Overall winner guarantee</small><strong>£750</strong></div><div class="stat"><small>Races per day</small><strong>7</strong></div><div class="stat"><small>Favourite limit</small><strong>3 max</strong></div></div>
+<div class="section grid2"><div class="panel"><h2 style="margin-top:0">How it works</h2><div class="steps">
+<div class="step"><span class="num">1</span><div><b>Pick seven horses</b><small>One selection in each race.</small></div></div><div class="step"><span class="num">2</span><div><b>Limit your favourites</b><small>No more than three per day.</small></div></div><div class="step"><span class="num">3</span><div><b>Choose your NAP</b><small>One of your picks, but not a favourite.</small></div></div><div class="step"><span class="num">4</span><div><b>Climb the table</b><small>Score points from race results.</small></div></div></div><div class="actions"><button class="btn dark" data-go="picks">Start demo selections</button></div></div>
+<div class="panel"><h2 style="margin-top:0">The prize structure</h2><p>Proposed entry: <b>£20 per player</b>. 10% organiser retention and 90% prize fund. Of the prize fund, 40% is allocated to daily prizes and 60% to overall prizes.</p><div class="notice"><b>£750 guaranteed overall winner's prize.</b> The organiser funds any shortfall below £750. Remaining overall prize allocations are subject to the final published terms.</div><p class="muted" style="font-size:12px">This is a planning demonstration, not an invitation to enter or pay.</p></div></div>
+<div class="section notice"><b>Demo notice:</b> This website is a prototype. All names, racecards, odds, scores and results are fictional. Entries are stored only in this browser and are not visible to other devices or real administrators.</div>
+</section>
 
-<main>
-  <section class="intro">
-    <h2>Cheltenham Festival 2027</h2>
-    <p>Day 1 – Tuesday</p>
-    <p>Select one horse in each of the seven races. You may select a maximum of three favourites. Choose one non-favourite as your NAP.</p>
-    <div class="stats">
-      <div class="stat"><strong id="count">0 / 7</strong><span>Races selected</span></div>
-      <div class="stat"><strong id="favcount">0 / 3</strong><span>Favourites selected</span></div>
-      <div class="stat"><strong id="napstatus">No</strong><span>NAP selected</span></div>
-    </div>
-  </section>
+<section class="page" id="page-picks">
+<div class="section-head"><div><h2>Daily racecard · Day 1</h2><p>Choose one horse in each of the seven demonstration races.</p></div><span class="tag gold">DEMO DATA</span></div>
+<div class="notice" style="margin-bottom:14px">Fictional race names, runners and odds for testing only. The favourite in each race is automatically identified from the shortest displayed price. No actual 2027 declarations are implied.</div>
+<div class="stats" style="margin-bottom:14px"><div class="stat"><small>Selections</small><strong id="pickCount">0 / 7</strong></div><div class="stat"><small>Favourites</small><strong id="favCount">0 / 3</strong></div><div class="stat"><small>NAP</small><strong id="napCount">Not set</strong></div><div class="stat"><small>Saved entry</small><strong id="savedCount">No</strong></div></div>
+<div class="race-grid" id="raceGrid"></div>
+<div class="nap-panel"><h3>Your NAP · Nap of the Day</h3><p>Choose one of your selected horses. A race favourite cannot be your NAP. Your NAP race score is doubled, including bonuses and penalties.</p><select id="napSelect"><option value="">Choose a selected non-favourite</option></select></div>
+<div class="selection-footer"><div><b id="selectionStatus">0 of 7 selections made</b><br><small id="selectionHint">Choose seven horses and a non-favourite NAP.</small></div><button class="btn gold" id="saveEntry">Save demo entry</button></div>
+</section>
 
-  <div id="races"></div>
+<section class="page" id="page-myentry">
+<div class="section-head"><div><h2>My entry</h2><p>View and manage the entry saved in this browser.</p></div><span class="tag">Private to this device</span></div>
+<div id="myEntryContent" class="panel"><p class="muted">You haven't saved a demo entry yet. Make your seven selections first.</p><button class="btn dark" data-go="picks">Make selections</button></div>
+</section>
+<section class="page" id="page-leaderboard">
+<div class="section-head"><div><h2>Festival leaderboard</h2><p>Illustrative player scores, including your locally saved demo entry.</p></div><span class="tag">DEMO SCORES</span></div>
+<div class="panel"><div class="toolbar"><button class="active" data-board="overall">Overall</button><button data-board="daily">Day 1</button></div><div class="table-head"><span>Rank</span><span>Player</span><span style="text-align:right">Points</span></div><div id="leaderRows"></div><p class="muted" style="font-size:12px;margin-bottom:0">Demo players and results are fictional. Your local entry appears here once saved; this is not a shared public leaderboard.</p></div>
+</section>
 
-  <section class="napbox">
-    <h3>Your NAP – Nap of the Day</h3>
-    <p>Choose one of your selected horses. Your NAP cannot be a race favourite. Its entire race score will be doubled.</p>
-    <select id="nap">
-      <option value="">Select your NAP horse</option>
-    </select>
-  </section>
+<section class="page" id="page-rules">
+<div class="section-head"><div><h2>Competition rules</h2><p>Current agreed rules represented in this prototype.</p></div></div>
+<div class="panel"><h3>Daily selections</h3><ul class="rulelist"><li>One horse per race across seven races per day.</li><li>Maximum three race favourites per day. Favourites are determined from the shortest odds.</li><li>One NAP per day; it must be one of the player's selections and cannot be a favourite.</li><li>Selections must be submitted by 12 noon.</li><li>A non-runner can be replaced in the same race until 1pm, including the NAP.</li><li>Missing selections before the deadline score zero for that day.</li><li>Dead heats award full points to each horse; points are not split.</li></ul>
+<h3>Scoring</h3><ul class="rulelist"><li>Up to and including 15 runners: 3, 2 and 1 points for 1st, 2nd and 3rd.</li><li>16 or more runners: 4, 3, 2 and 1 points for 1st to 4th.</li><li>Winner SP 10/1–19/1: +3 bonus points; 20/1 or greater: +5.</li><li>Horse does not finish: −1. Falls or unseats rider: −2.</li><li>All seven selections place: +3 daily bonus.</li><li>NAP doubles the complete score for its race, including bonuses and penalties. For example, a −2 becomes −4.</li></ul>
+<h3>Prizes</h3><ul class="rulelist"><li>£20 entry. 10% organiser retention; 90% forms prize fund.</li><li>40% of prize fund allocated to daily prizes; 60% to overall prizes.</li><li>Daily prizes for first, second and third; overall prizes for first to fifth.</li><li>Overall winner receives at least £750. Organiser funds any shortfall.</li><li>Individual prize amounts are set by the organiser.</li></ul>
+<div class="notice">Before a real launch, the final terms still need to define tie-breakers, official SP source, Rule 4 deductions, abandoned/void races, late withdrawals, refunds and prize guarantee funding arrangements.</div></div>
+</section>
 
-  <div id="message" class="message"></div>
-  <button id="submit">SUBMIT DEMO SELECTIONS</button>
-  <p class="hint">Demo only. Selections are not saved to an account or entered into a real competition.</p>
+<section class="page" id="page-admin">
+<div class="section-head"><div><h2>Admin control centre</h2><p>Simulated tools for the planned four administrators.</p></div><span class="tag gold">SIMULATED ADMIN</span></div>
+<div class="notice" style="margin-bottom:14px">This is a local demonstration, not a secure admin system. It has no login, no shared storage and no real payment or player management.</div>
+<div class="panel"><h3>Choose demo administrator</h3><div class="field"><select id="adminSelect"><option>Admin 1 · Competition organiser</option><option>Admin 2 · Entries and payments</option><option>Admin 3 · Racecards and results</option><option>Admin 4 · Prizes and leaderboard</option></select></div><p class="muted" id="adminRole">Full demo access to the simulated control centre.</p>
+<div class="toolbar"><button class="active" data-admin-tab="entries">Entries</button><button data-admin-tab="results">Enter results</button><button data-admin-tab="prizes">Prize calculator</button><button data-admin-tab="nonrunners">Non-runners</button></div>
+<div id="adminEntries"><h3>Submitted demo entries</h3><div id="adminEntryList"></div></div>
+<div id="adminResults" class="hidden"><h3>Demo race results</h3><p class="muted">Set a finishing position or result status for each sample runner. Save results to recalculate demo scores.</p><div id="resultEditor"></div><button class="btn dark" id="calculateScores">Calculate scores</button></div>
+<div id="adminPrizes" class="hidden"><h3>Prize pool calculator</h3><div class="admin-grid"><div class="admin-card"><label for="entrants">Paid entrants</label><input id="entrants" type="number" min="0" value="172"></div><div class="admin-card"><label for="entryFee">Entry fee (£)</label><input id="entryFee" type="number" min="0" value="20"></div><div class="admin-card"><label for="retained">Organiser retention (%)</label><input id="retained" type="number" min="0" max="100" value="10"></div><div class="admin-card"><label for="dailyShare">Daily allocation (%)</label><input id="dailyShare" type="number" min="0" max="100" value="40"></div></div><div class="admin-grid" style="margin-top:13px"><div class="admin-card"><label>Gross receipts</label><strong id="gross">£3,440.00</strong></div><div class="admin-card"><label>Organiser retention</label><strong id="organiserPool">£344.00</strong></div><div class="admin-card"><label>Daily pool</label><strong id="dailyPool">£1,238.40</strong></div><div class="admin-card"><label>Overall pool</label><strong id="overallPool">£1,857.60</strong></div><div class="admin-card"><label>£750 guarantee top-up</label><strong id="topup">£0.00</strong></div><div class="admin-card"><label>Overall pool after guarantee</label><strong id="remainingOverall">£1,107.60</strong></div></div><div class="notice" id="guaranteeCheck" style="margin-top:13px"></div><p class="muted" style="font-size:12px">The £750 winner guarantee is funded first from the overall pool, with the organiser covering any shortfall. Remaining overall prizes are paid from the remaining overall allocation.</p></div>
+<div id="adminNonrunners" class="hidden"><h3>Non-runner replacement demonstration</h3><p class="muted">Choose a race and mark a selected runner as a non-runner. The demo lets you choose a replacement in the same race. The 1pm deadline is illustrative only.</p><div class="field"><label>Race</label><select id="nrRace"></select></div><div class="field"><label>Horse withdrawn</label><select id="nrHorse"></select></div><div class="field"><label>Replacement runner</label><select id="nrReplacement"></select></div><button class="btn dark" id="applyNR">Apply demo replacement</button><div id="nrLog" class="muted" style="margin-top:12px;font-size:12px"></div></div>
+</div>
+</section>
 </main>
-
-<footer>THE FESTIVAL LEAGUE · CHELTENHAM 2027</footer>
-
+<footer class="footer"><div class="shell"><span>© The Festival League · Pick. Compete. Conquer.</span><span>Free prototype · Fictional data · Not accepting entries</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-back" id="modal"><div class="modal"><div id="modalBody"></div><div class="modal-actions"><button class="btn light" id="modalCancel">Back</button><button class="btn dark" id="modalConfirm">Confirm</button></div></div></div>
 <script>
-const raceData = [
- {time:"13:20",name:"Supreme Novices' Hurdle",horses:[
-  ["Golden Summit","2/1"],["Mighty Oak","4/1"],["Highland Chief","6/1"],["Silver Comet","10/1"],["Brave Venture","16/1"]]},
- {time:"14:00",name:"Arkle Challenge Trophy",horses:[
-  ["Thunder Road","5/2"],["Blackthorn","3/1"],["Rapid Venture","7/1"],["Celtic Warrior","12/1"],["Bold Spirit","20/1"]]},
- {time:"14:40",name:"Ultima Handicap Chase",horses:[
-  ["Northern Star","4/1"],["Bold Venture","6/1"],["Red Admiral","8/1"],["Copper King","12/1"],["Distant Thunder","20/1"]]},
- {time:"15:20",name:"Champion Hurdle",horses:[
-  ["Emerald Prince","6/4"],["Silver lining","7/2"],["Dancing River","6/1"],["Storm Warning","10/1"],["Kings Fortune","16/1"]]},
- {time:"16:00",name:"Mares' Hurdle",horses:[
-  ["Queen Of The Vale","2/1"],["Lady Of Light","3/1"],["Autumn Rose","8/1"],["Golden Lily","12/1"],["Wild Heather","20/1"]]},
- {time:"16:40",name:"Bumper",horses:[
-  ["Future Legend","3/1"],["Royal Prospect","4/1"],["Dream Chaser","6/1"],["Misty Mountain","10/1"],["Young Pretender","16/1"]]},
- {time:"17:20",name:"National Hunt Chase",horses:[
-  ["Iron Duke","5/2"],["Mountain King","4/1"],["Bracken Hill","7/1"],["Wild Frontier","12/1"],["Long Journey","20/1"]]}
+const KEY='tfl_demo_v1';
+const races=[
+{time:'13:20',name:"Supreme Novices' Hurdle",runners:[['Golden Summit','2/1'],['Mighty Oak','4/1'],['Highland Chief','6/1'],['Silver Comet','10/1'],['Brave Venture','16/1'],['Copperfield','25/1']]},
+{time:'14:00',name:'Arkle Challenge Trophy',runners:[['Thunder Road','5/2'],['Blackthorn','3/1'],['Rapid Venture','7/1'],['Celtic Warrior','12/1'],['Bold Spirit','20/1'],['Midnight Run','33/1']]},
+{time:'14:40',name:'Ultima Handicap Chase',runners:[['Northern Star','4/1'],['Bold Venture','6/1'],['Red Admiral','8/1'],['Copper King','12/1'],['Distant Thunder','20/1'],['Oakfield Lad','25/1']]},
+{time:'15:20',name:'Champion Hurdle',runners:[['Emerald Prince','6/4'],['Silver Lining','7/2'],['Dancing River','6/1'],['Storm Warning','10/1'],['Kings Fortune','16/1'],['Old Harbour','25/1']]},
+{time:'16:00',name:"Mares' Hurdle",runners:[['Queen Of The Vale','2/1'],['Lady Of Light','3/1'],['Autumn Rose','8/1'],['Golden Lily','12/1'],['Wild Heather','20/1'],['Bluebell Dawn','33/1']]},
+{time:'16:40',name:'Champion Bumper',runners:[['Future Legend','3/1'],['Royal Prospect','4/1'],['Dream Chaser','6/1'],['Misty Mountain','10/1'],['Young Pretender','16/1'],['Quiet Storm','25/1']]},
+{time:'17:20',name:'National Hunt Chase',runners:[['Iron Duke','5/2'],['Mountain King','4/1'],['Bracken Hill','7/1'],['Wild Frontier','12/1'],['Long Journey','20/1'],['Westward Ho','33/1']]}
 ];
-
-const selections = Array(7).fill("");
-const racesEl = document.getElementById("races");
-const napEl = document.getElementById("nap");
-const message = document.getElementById("message");
-
-function oddsValue(odds) {
-  const [a,b] = odds.split("/").map(Number);
-  return a/b;
-}
-
-function getFavouriteIndex(race) {
-  return race.horses.reduce((best,h,i) =>
-    oddsValue(h[1]) < oddsValue(race.horses[best][1]) ? i : best, 0);
-}
-
-function horseId(raceIndex,horseIndex) {
-  return raceIndex + ":" + horseIndex;
-}
-
-function selectedFavouriteCount() {
-  return selections.filter((value,i) => {
-    if (!value) return false;
-    return Number(value.split(":")[1]) === getFavouriteIndex(raceData[i]);
-  }).length;
-}
-
-function renderRaces() {
-  racesEl.innerHTML = "";
-  raceData.forEach((race,i) => {
-    const fav = getFavouriteIndex(race);
-    const section = document.createElement("section");
-    section.className = "race";
-    section.innerHTML = `
-      <div class="racehead">
-        <strong>${race.time}</strong>
-        <span>RACE ${i+1} OF 7</span>
-      </div>
-      <div class="racebody">
-        <div class="racename">${race.name}</div>
-        <label for="race${i}">Choose your horse</label>
-        <select id="race${i}" data-race="${i}">
-          <option value="">Select a horse</option>
-          ${race.horses.map((h,j) => `
-            <option value="${horseId(i,j)}">
-              ${h[0]} – ${h[1]}${j===fav?" (fav)":""}
-            </option>`).join("")}
-        </select>
-        <div class="hint">Favourite: ${race.horses[fav][0]} (${race.horses[fav][1]})</div>
-      </div>`;
-    racesEl.appendChild(section);
-    const select = section.querySelector("select");
-    select.value = selections[i];
-    select.addEventListener("change",e => changeSelection(i,e.target.value));
-  });
-}
-
-function changeSelection(i,value) {
-  const old = selections[i];
-  selections[i] = value;
-  if (selectedFavouriteCount() > 3) {
-    selections[i] = old;
-    document.getElementById("race"+i).value = old;
-    showMessage("You can select a maximum of three race favourites per day.","error");
-    return;
-  }
-  update();
-}
-
-function updateNapOptions() {
-  const oldNap = napEl.value;
-  const choices = [];
-  selections.forEach((value,i) => {
-    if (!value) return;
-    const j = Number(value.split(":")[1]);
-    if (j !== getFavouriteIndex(raceData[i])) {
-      choices.push({value, label:raceData[i].horses[j][0]+" – "+raceData[i].horses[j][1]});
-    }
-  });
-  napEl.innerHTML = '<option value="">Select your NAP horse</option>';
-  choices.forEach(choice => {
-    const option = document.createElement("option");
-    option.value = choice.value;
-    option.textContent = choice.label;
-    napEl.appendChild(option);
-  });
-  if (choices.some(c => c.value === oldNap)) napEl.value = oldNap;
-}
-
-function update() {
-  document.getElementById("count").textContent =
-    selections.filter(Boolean).length+" / 7";
-  document.getElementById("favcount").textContent =
-    selectedFavouriteCount()+" / 3";
-  updateNapOptions();
-  document.getElementById("napstatus").textContent = napEl.value ? "Yes" : "No";
-}
-
-function showMessage(text,type) {
-  message.textContent = text;
-  message.className = "message "+type;
-  message.style.display = "block";
-}
-
-napEl.addEventListener("change",update);
-
-document.getElementById("submit").addEventListener("click",() => {
-  const missing = selections.filter(Boolean).length;
-  if (missing !== 7) {
-    showMessage("Please select one horse in all seven races before submitting. You have selected "+missing+" of 7.","error");
-    return;
-  }
-  if (!napEl.value) {
-    showMessage("Please select a non-favourite horse as your NAP.","error");
-    return;
-  }
-  showMessage("Demo selections complete! Your seven horses and NAP have passed the selection checks. No real entry has been submitted or saved.","success");
-});
-
-renderRaces();
-update();
-</script>
-</body>
-</html>
+const demoPlayers=[{name:'Alex Morgan',points:84},{name:'Jamie Wilson',points:79},{name:'Taylor Reid',points:74},{name:'Sam Campbell',points:69},{name:'Chris Fraser',points:65},{name:'Jordan Ross',points:61},{name:'Morgan Bell',points:58}];
+const demoAdmins=['Admin 1 · Competition organiser','Admin 2 · Entries and payments','Admin 3 · Racecards and results','Admin 4 · Prizes and leaderboard'];
+const state={picks:Array(7).fill(''),nap:'',entry:null,results:[],board:'overall',nrLog:[]};
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.entry){state.entry=d.entry;state.picks=d.entry.picks.slice();state.nap=d.entry.nap||'';}if(d.results)state.results=d.results;if(d.nrLog)state.nrLog=d.nrLog;}catch(e){}}
+function persist(){localStorage.setItem(KEY,JSON.stringify({entry:state.entry,results:state.results,nrLog:state.nrLog}));}
+function frac(s){const [a,b]=s.split('/').map(Number);return a/b;}
+function favIndex(i){return races[i].runners.reduce((best,r,j)=>frac(r[1])<frac(races[i].runners[best][1])?j:best,0);}
+function pickedFavCount(){return state.picks.reduce((n,v,i)=>n+(v!==''&&Number(v)===favIndex(i)?1:0),0);}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('hero').classList.toggle('hidden',p!=='home');if(p==='picks')renderPicks();if(p==='myentry')renderMyEntry();if(p==='leaderboard')renderBoard();if(p==='admin')renderAdmin();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.go)));
+function renderPicks(){const grid=document.getElementById('raceGrid');grid.innerHTML=races.map((r,i)=>{const fi=favIndex(i);return `<article class="race-card"><div class="race-top"><strong>${r.time}</strong><span class="tag">Race ${i+1} of 7</span></div><div class="race-name">${r.name}</div><div class="field"><label for="pick${i}">Select your horse</label><select id="pick${i}" data-i="${i}"><option value="">Choose a runner</option>${r.runners.map((h,j)=>`<option value="${j}" ${state.picks[i]===String(j)?'selected':''}>${h[0]} — ${h[1]}${j===fi?' (fav)':''}</option>`).join('')}</select></div><div class="race-meta"><span>${r.runners.length} demo runners</span><span class="favmark">Favourite: ${r.runners[fi][0]} (${r.runners[fi][1]})</span></div></article>`}).join('');grid.querySelectorAll('select').forEach(s=>s.addEventListener('change',e=>{const i=+e.target.dataset.i,old=state.picks[i],v=e.target.value;state.picks[i]=v;if(pickedFavCount()>3){state.picks[i]=old;e.target.value=old;toast('Maximum three favourites per day.');}renderPicks();}));renderNap();updatePickStats();}
+function renderNap(){const n=document.getElementById('napSelect'),old=state.nap;let opts='<option value="">Choose a selected non-favourite</option>';state.picks.forEach((v,i)=>{if(v!==''&&Number(v)!==favIndex(i)){const h=races[i].runners[Number(v)];const val=i+':'+v;opts+=`<option value="${val}">${races[i].time} · ${h[0]} (${h[1]})</option>`;}});n.innerHTML=opts;n.value=[...n.options].some(o=>o.value===old)?old:'';state.nap=n.value;n.onchange=()=>{state.nap=n.value;updatePickStats();};}
+function updatePickStats(){const c=state.picks.filter(x=>x!=='').length,f=pickedFavCount();document.getElementById('pickCount').textContent=c+' / 7';document.getElementById('favCount').textContent=f+' / 3';document.getElementById('napCount').textContent=state.nap?'Set':'Not set';document.getElementById('savedCount').textContent=state.entry?'Yes':'No';document.getElementById('selectionStatus').textContent=c+' of 7 selections · '+f+' favourites';document.getElementById('selectionHint').textContent=state.nap?'NAP selected. Review and save your demo entry.':'Choose a selected non-favourite as your NAP.';}
+function valid(){if(state.picks.some(x=>x===''))return 'Please select one horse in all seven races.';if(pickedFavCount()>3)return 'You can select no more than three favourites.';if(!state.nap)return 'Please choose a NAP from your selected non-favourites.';const [ri,hi]=state.nap.split(':').map(Number);if(state.picks[ri]!==String(hi)||hi===favIndex(ri))return 'NAP must be one of your selected non-favourites.';return '';}
+document.getElementById('saveEntry').onclick=()=>{const err=valid();if(err){toast(err);return;}const name=prompt('Enter a demo player name for your local entry:','Demo Player');if(!name||!name.trim())return;const ref='TFL-'+Math.random().toString(36).slice(2,8).toUpperCase();state.entry={name:name.trim().slice(0,40),picks:state.picks.slice(),nap:state.nap,ref,submitted:new Date().toISOString(),status:'Submitted · demo only'};persist();toast('Demo entry saved · '+ref);page('myentry');};
+function renderMyEntry(){const el=document.getElementById('myEntryContent');if(!state.entry){el.innerHTML='<p class="muted">No saved demo entry on this browser yet.</p><button class="btn dark" data-go="picks">Make selections</button>';el.querySelector('[data-go]').onclick=()=>page('picks');return;}const e=state.entry;el.innerHTML=`<div class="section-head"><div><h3>${esc(e.name)}</h3><p>Confirmation reference: <b>${e.ref}</b></p></div><span class="tag gold">${e.status}</span></div><p class="muted">Saved ${new Date(e.submitted).toLocaleString()}</p><table class="data-table"><thead><tr><th>Race</th><th>Selection</th><th>Odds</th><th>Mark</th></tr></thead><tbody>${e.picks.map((v,i)=>{const j=+v,h=races[i].runners[j];return `<tr><td>${races[i].time}<br>${races[i].name}</td><td>${h[0]}</td><td>${h[1]}</td><td>${e.nap===i+':'+j?'NAP':j===favIndex(i)?'Favourite':'—'}</td></tr>`}).join('')}</tbody></table><div class="actions"><button class="btn dark" id="editEntry">Edit selections</button><button class="btn light" id="clearEntry">Clear local demo entry</button></div><p class="notice" style="margin-top:15px">This entry is stored only in this browser. It is not sent to admins or another player's device.</p>`;document.getElementById('editEntry').onclick=()=>{state.picks=e.picks.slice();state.nap=e.nap;page('picks');};document.getElementById('clearEntry').onclick=()=>{if(confirm('Clear this local demo entry?')){state.entry=null;state.picks=Array(7).fill('');state.nap='';persist();renderMyEntry();toast('Local demo entry cleared.');}};}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderBoard(){const rows=demoPlayers.map(p=>({...p}));if(state.entry){const score=state.results.length?scoreEntry(state.entry):0;rows.push({name:state.entry.name+' (you)',points:score});}rows.sort((a,b)=>b.points-a.points);document.getElementById('leaderRows').innerHTML=rows.map((p,i)=>`<div class="leader-row"><span class="rank ${i===0?'first':''}">${i+1}</span><span><b>${esc(p.name)}</b>${p.name.includes('(you)')?'<br><small class="muted">Your local demo entry</small>':''}</span><span class="points">${p.points} pts</span></div>`).join('');}
+function scoreEntry(e){if(!state.results.length)return 0;let total=0,placed=0; e.picks.forEach((v,i)=>{const j=+v,res=state.results[i]?.[j];if(!res)return;let pts=0;if(res.status==='fell'||res.status==='unseated')pts=-2;else if(res.status==='nonfinisher')pts=-1;else if(res.position){const field=races[i].runners.length,places=field<=15?[3,2,1]:[4,3,2,1];if(res.position<=places.length)pts=places[res.position-1];if(res.position===1){const odds=frac(races[i].runners[j][1]);if(odds>=20)pts+=5;else if(odds>=10)pts+=3;}if(res.position<= (field<=15?3:4))placed++;}if(e.nap===i+':'+j)pts*=2;total+=pts;});if(placed===7)total+=3;return total;}
+function renderAdmin(){document.getElementById('adminEntryList').innerHTML=state.entry?`<p><b>${esc(state.entry.name)}</b> · ${state.entry.ref} · ${state.entry.status}</p><button class="smallbtn" id="viewAdminEntry">View selections</button><div id="adminEntryDetail"></div>`:'<p class="muted">No local demo entry submitted yet. Save an entry in Make selections to see it represented here.</p>';if(document.getElementById('viewAdminEntry'))document.getElementById('viewAdminEntry').onclick=()=>{document.getElementById('adminEntryDetail').innerHTML='<table class="data-table"><tbody>'+state.entry.picks.map((v,i)=>{const h=races[i].runners[+v];return `<tr><td>${races[i].time} · ${races[i].name}</td><td>${h[0]} (${h[1]})</td><td>${state.entry.nap===i+':'+v?'NAP':''}</td></tr>`}).join('')+'</tbody></table>';};renderResultEditor();calcPrizes();setupNR();}
+document.getElementById('adminSelect').onchange=e=>{const roles=['Can view all demo areas.','Entries and payment status preview.','Racecards and results preview.','Prize allocations and leaderboard preview.'];document.getElementById('adminRole').textContent=roles[e.target.selectedIndex];};
+document.querySelectorAll('[data-admin-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===b));['entries','results','prizes','nonrunners'].forEach(t=>document.getElementById('admin'+t[0].toUpperCase()+t.slice(1)).classList.toggle('hidden',t!==b.dataset.adminTab));});
+function renderResultEditor(){const el=document.getElementById('resultEditor');el.innerHTML=races.map((r,i)=>`<div class="admin-card" style="margin:10px 0"><b>${r.time} · ${r.name}</b>${r.runners.map((h,j)=>`<div class="field"><label>${h[0]} (${h[1]})</label><select data-res="${i}:${j}"><option value="">No result</option><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option><option value="nonfinisher">Did not finish (−1)</option><option value="fell">Fell (−2)</option><option value="unseated">Unseated rider (−2)</option></select></div>`).join('')}</div>`).join('');if(state.results.length)el.querySelectorAll('[data-res]').forEach(s=>{const [i,j]=s.dataset.res.split(':').map(Number);if(state.results[i]?.[j])s.value=state.results[i][j].status==='position'?String(state.results[i][j].position):state.results[i][j].status;});}
+document.getElementById('calculateScores').onclick=()=>{state.results=Array.from({length:7},()=>({}));document.querySelectorAll('[data-res]').forEach(s=>{if(s.value){const [i,j]=s.dataset.res.split(':').map(Number);const v=s.value;state.results[i][j]=['nonfinisher','fell','unseated'].includes(v)?{status:v}:{status:'position',position:+v};}});persist();renderBoard();toast('Demo scores calculated and saved in this browser.');};
+function calcPrizes(){const n=Math.max(0,+document.getElementById('entrants').value||0),fee=Math.max(0,+document.getElementById('entryFee').value||0),ret=Math.min(100,Math.max(0,+document.getElementById('retained').value||0)),daily=Math.min(100,Math.max(0,+document.getElementById('dailyShare').value||0)),gross=n*fee,net=gross*(1-ret/100),dp=net*daily/100,op=net-dp,top=Math.max(0,750-op),remaining=Math.max(0,op-750),m=x=>x.toLocaleString('en-GB',{style:'currency',currency:'GBP'});[['gross',gross],['organiserPool',gross-net],['dailyPool',dp],['overallPool',op],['topup',top],['remainingOverall',remaining]].forEach(([id,v])=>document.getElementById(id).textContent=m(v));document.getElementById('guaranteeCheck').textContent=top>0?`Organiser top-up required to guarantee £750: ${m(top)}.`:`Overall prize pool covers the £750 guarantee. Remaining overall allocation: ${m(remaining)}.`;}
+['entrants','entryFee','retained','dailyShare'].forEach(id=>document.getElementById(id).addEventListener('input',calcPrizes));
+function setupNR(){const r=document.getElementById('nrRace');r.innerHTML=races.map((x,i)=>`<option value="${i}">Race ${i+1} · ${x.name}</option>`).join('');r.onchange=updateNR;updateNR();document.getElementById('nrLog').textContent=state.nrLog.join(' · ');}
+function updateNR(){const i=+document.getElementById('nrRace').value;document.getElementById('nrHorse').innerHTML=races[i].runners.map((h,j)=>`<option value="${j}">${h[0]}</option>`).join('');document.getElementById('nrReplacement').innerHTML=races[i].runners.map((h,j)=>`<option value="${j}">${h[0]}</option>`).join('');}
+document.getElementById('nrRace').onchange=updateNR;
+document.getElementById('applyNR').onclick=()=>{const i=+document.getElementById('nrRace').value,j=+document.getElementById('nrHorse').value,k=+document.getElementById('nrReplacement').value;if(j===k){toast('Choose a different replacement runner.');return;}const msg=`Demo non-runner: ${races[i].runners[j][0]} replaced by ${races[i].runners[k][0]} in ${races[i].name}.`;state.nrLog.push(msg);persist();document.getElementById('nrLog').textContent=state.nrLog.join(' · ');toast('Demo replacement recorded.');};
+load();renderPicks();renderBoard();
+</script></body></html>
