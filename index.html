@@ -91,7 +91,74 @@ function renderPicks(){const grid=document.getElementById('raceGrid');grid.inner
 function renderNap(){const n=document.getElementById('napSelect'),old=state.nap;let opts='<option value="">Choose a selected non-favourite</option>';state.picks.forEach((v,i)=>{if(v!==''&&Number(v)!==favIndex(i)){const h=races[i].runners[Number(v)];const val=i+':'+v;opts+=`<option value="${val}">${races[i].time} · ${h[0]} (${h[1]})</option>`;}});n.innerHTML=opts;n.value=[...n.options].some(o=>o.value===old)?old:'';state.nap=n.value;n.onchange=()=>{state.nap=n.value;updatePickStats();};}
 function updatePickStats(){const c=state.picks.filter(x=>x!=='').length,f=pickedFavCount();document.getElementById('pickCount').textContent=c+' / 7';document.getElementById('favCount').textContent=f+' / 3';document.getElementById('napCount').textContent=state.nap?'Set':'Not set';document.getElementById('savedCount').textContent=state.entry?'Yes':'No';document.getElementById('selectionStatus').textContent=c+' of 7 selections · '+f+' favourites';document.getElementById('selectionHint').textContent=state.nap?'NAP selected. Review and save your demo entry.':'Choose a selected non-favourite as your NAP.';}
 function valid(){if(state.picks.some(x=>x===''))return 'Please select one horse in all seven races.';if(pickedFavCount()>3)return 'You can select no more than three favourites.';if(!state.nap)return 'Please choose a NAP from your selected non-favourites.';const [ri,hi]=state.nap.split(':').map(Number);if(state.picks[ri]!==String(hi)||hi===favIndex(ri))return 'NAP must be one of your selected non-favourites.';return '';}
-document.getElementById('saveEntry').onclick=()=>{const err=valid();if(err){toast(err);return;}const name=prompt('Enter a demo player name for your local entry:','Demo Player');if(!name||!name.trim())return;const ref='TFL-'+Math.random().toString(36).slice(2,8).toUpperCase();state.entry={name:name.trim().slice(0,40),picks:state.picks.slice(),nap:state.nap,ref,submitted:new Date().toISOString(),status:'Submitted · demo only'};persist();toast('Demo entry saved · '+ref);page('myentry');};
+const entryModal = document.getElementById('modal');
+
+function closeEntryModal() {
+  entryModal.style.display = 'none';
+}
+
+function openEntryModal() {
+  document.getElementById('modalBody').innerHTML = `
+    <h2>Save your entry</h2>
+    <p>Enter your name to identify your Festival League entry.</p>
+    <div class="field">
+      <label for="entryPlayerName">Player name</label>
+      <input id="entryPlayerName" type="text"
+        maxlength="40" placeholder="Enter your name">
+    </div>
+    <p class="muted">This is a demonstration entry only.</p>
+  `;
+
+  entryModal.style.display = 'flex';
+  document.getElementById('modalConfirm').textContent = 'Save entry';
+
+  const nameInput = document.getElementById('entryPlayerName');
+  nameInput.focus();
+
+  nameInput.addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') saveNamedEntry();
+  });
+}
+
+function saveNamedEntry() {
+  const input = document.getElementById('entryPlayerName');
+  const name = input.value.trim();
+
+  if (!name) {
+    toast('Please enter your name.');
+    input.focus();
+    return;
+  }
+
+  const ref = 'TFL-' +
+    Math.random().toString(36).slice(2,8).toUpperCase();
+
+  state.entry = {
+    name: name.slice(0,40),
+    picks: state.picks.slice(),
+    nap: state.nap,
+    ref: ref,
+    submitted: new Date().toISOString(),
+    status: 'Submitted · demo only'
+  };
+
+  persist();
+  closeEntryModal();
+  toast('Demo entry saved · ' + ref);
+  page('myentry');
+}
+
+document.getElementById('saveEntry').onclick = () => {
+  const err = valid();
+  if (err) {
+    toast(err);
+    return;
+  }
+  openEntryModal();
+};
+
+document.getElementById('modalConfirm').onclick = saveNamedEntry;
+document.getElementById('modalCancel').onclick = closeEntryModal;
 function renderMyEntry(){const el=document.getElementById('myEntryContent');if(!state.entry){el.innerHTML='<p class="muted">No saved demo entry on this browser yet.</p><button class="btn dark" data-go="picks">Make selections</button>';el.querySelector('[data-go]').onclick=()=>page('picks');return;}const e=state.entry;el.innerHTML=`<div class="section-head"><div><h3>${esc(e.name)}</h3><p>Confirmation reference: <b>${e.ref}</b></p></div><span class="tag gold">${e.status}</span></div><p class="muted">Saved ${new Date(e.submitted).toLocaleString()}</p><table class="data-table"><thead><tr><th>Race</th><th>Selection</th><th>Odds</th><th>Mark</th></tr></thead><tbody>${e.picks.map((v,i)=>{const j=+v,h=races[i].runners[j];return `<tr><td>${races[i].time}<br>${races[i].name}</td><td>${h[0]}</td><td>${h[1]}</td><td>${e.nap===i+':'+j?'NAP':j===favIndex(i)?'Favourite':'—'}</td></tr>`}).join('')}</tbody></table><div class="actions"><button class="btn dark" id="editEntry">Edit selections</button><button class="btn light" id="clearEntry">Clear local demo entry</button></div><p class="notice" style="margin-top:15px">This entry is stored only in this browser. It is not sent to admins or another player's device.</p>`;document.getElementById('editEntry').onclick=()=>{state.picks=e.picks.slice();state.nap=e.nap;page('picks');};document.getElementById('clearEntry').onclick=()=>{if(confirm('Clear this local demo entry?')){state.entry=null;state.picks=Array(7).fill('');state.nap='';persist();renderMyEntry();toast('Local demo entry cleared.');}};}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderBoard(){const rows=demoPlayers.map(p=>({...p}));if(state.entry){const score=state.results.length?scoreEntry(state.entry):0;rows.push({name:state.entry.name+' (you)',points:score});}rows.sort((a,b)=>b.points-a.points);document.getElementById('leaderRows').innerHTML=rows.map((p,i)=>`<div class="leader-row"><span class="rank ${i===0?'first':''}">${i+1}</span><span><b>${esc(p.name)}</b>${p.name.includes('(you)')?'<br><small class="muted">Your local demo entry</small>':''}</span><span class="points">${p.points} pts</span></div>`).join('');}
